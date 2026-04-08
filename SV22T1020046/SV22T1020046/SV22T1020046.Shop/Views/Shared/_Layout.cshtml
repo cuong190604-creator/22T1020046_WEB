@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ShopVN</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/shop.css" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="shop-header sticky-top shadow-sm">
+        <div class="header-top bg-primary text-white py-1">
+            <div class="container d-flex justify-content-between align-items-center small">
+                <span><i class="fas fa-phone me-1"></i>Hotline: 1800-xxxx</span>
+                <div>
+                    @if (User.Identity!.IsAuthenticated)
+                    {
+                        <span class="me-3">
+                            <i class="fas fa-user-circle me-1"></i>
+                            <a asp-controller="Profile" asp-action="Index" class="text-white text-decoration-none">
+                                @User.FindFirst("CustomerName")?.Value
+                            </a>
+                        </span>
+                        <a asp-controller="Account" asp-action="Logout" class="text-white text-decoration-none">
+                            <i class="fas fa-sign-out-alt me-1"></i>Đăng xuất
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="text-white me-2 text-decoration-none">
+                            <i class="fas fa-sign-in-alt me-1"></i>Đăng nhập
+                        </a>
+                        <a asp-controller="Account" asp-action="Register" class="text-white text-decoration-none">
+                            <i class="fas fa-user-plus me-1"></i>Đăng ký
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="header-main bg-white py-2">
+            <div class="container d-flex align-items-center gap-3">
+                <a asp-controller="Home" asp-action="Index" class="brand-logo text-decoration-none">
+                    <span class="text-primary fw-bold fs-4">Shop<span class="text-danger">VN</span></span>
+                </a>
+                <form asp-controller="Product" asp-action="Index" method="get" class="flex-grow-1">
+                    <div class="input-group">
+                        <input type="text" name="searchValue" class="form-control rounded-start-pill"
+                               placeholder="Tìm kiếm sản phẩm..." />
+                        <button type="submit" class="btn btn-primary rounded-end-pill">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+                <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-primary position-relative cart-btn">
+                    <i class="fas fa-shopping-cart fs-5"></i>
+                    <span id="cartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        0
+                    </span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="py-3">
+        <div class="container">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show">
+                    <i class="fas fa-exclamation-circle me-2"></i>@TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="text-warning">ShopVN</h5>
+                    <p class="small text-secondary">Mua sắm thông minh, tiết kiệm thời gian.</p>
+                </div>
+                <div class="col-md-4">
+                    <h6>Hỗ trợ</h6>
+                    <ul class="list-unstyled small text-secondary">
+                        <li><a href="#" class="text-secondary text-decoration-none">Chính sách đổi trả</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Hướng dẫn mua hàng</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6>Tài khoản</h6>
+                    <ul class="list-unstyled small text-secondary">
+                        @if (User.Identity!.IsAuthenticated)
+                        {
+                            <li><a asp-controller="Order" asp-action="History" class="text-secondary text-decoration-none">Lịch sử đơn hàng</a></li>
+                            <li><a asp-controller="Profile" asp-action="Index" class="text-secondary text-decoration-none">Thông tin cá nhân</a></li>
+                        }
+                        else
+                        {
+                            <li><a asp-controller="Account" asp-action="Login" class="text-secondary text-decoration-none">Đăng nhập</a></li>
+                            <li><a asp-controller="Account" asp-action="Register" class="text-secondary text-decoration-none">Đăng ký</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Cập nhật badge giỏ hàng
+        function refreshCartBadge() {
+            fetch('/Cart/GetCount')
+                .then(r => r.json())
+                .then(data => {
+                    const badge = document.getElementById('cartBadge');
+                    if (badge) {
+                        badge.textContent = data.count;
+                        badge.style.display = data.count > 0 ? '' : 'none';
+                    }
+                });
+        }
+        document.addEventListener('DOMContentLoaded', refreshCartBadge);
+                document.addEventListener('DOMContentLoaded', function () {
+            // 1. Lắng nghe sự kiện click trên toàn bộ document (Event Delegation)
+            // Cách này giúp code vẫn chạy tốt kể cả khi các nút "Thêm giỏ" được load động qua AJAX
+            document.addEventListener('click', function (e) {
+                if (e.target && e.target.closest('.btn-add-cart')) {
+                    e.preventDefault();
+
+                    const button = e.target.closest('.btn-add-cart');
+                    const productId = button.getAttribute('data-product-id');
+                    const quantity = 1; // Bạn có thể tùy biến lấy từ input nếu có
+
+                    // 2. Gửi yêu cầu AJAX bằng fetch
+                    // Sử dụng FormData để gửi dữ liệu dạng FormPost như Controller mong đợi
+                    const formData = new FormData();
+                    formData.append('productId', productId);
+                    formData.append('quantity', quantity);
+
+                    fetch('/Cart/AddToCart', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => {
+                        if (!response.ok) throw new Error('Network response was not ok');
+                        return response.json();
+                    })
+                    .then(result => {
+                        if (result.isSuccess) {
+                            // Thông báo thành công (Bạn có thể thay bằng Toast cho đẹp)
+                            alert(result.message);
+
+                            // 3. Cập nhật số lượng trên icon giỏ hàng ở Header
+                            const cartBadge = document.getElementById('cart-count');
+                            if (cartBadge && result.data) {
+                                cartBadge.innerText = result.data.count;
+                            }
+                        } else {
+                            alert(result.message || "Không thể thêm sản phẩm vào giỏ");
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert("Có lỗi xảy ra khi kết nối đến máy chủ.");
+                    });
+                }
+            });
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

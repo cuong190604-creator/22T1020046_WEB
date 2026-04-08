@@ -1,0 +1,106 @@
+﻿@model IEnumerable<SV22T1020046.Models.Catalog.Product>
+@{
+    ViewData["Title"] = "Trang chủ";
+    var categories = ViewBag.Categories as IEnumerable<SV22T1020046.Models.Catalog.Category>
+                     ?? Enumerable.Empty<SV22T1020046.Models.Catalog.Category>();
+    var featured = ViewBag.FeaturedProducts as IEnumerable<SV22T1020046.Models.Catalog.Product>
+                     ?? Enumerable.Empty<SV22T1020046.Models.Catalog.Product>();
+}
+
+<style>
+    .category-card {
+        transition: all 0.3s ease;
+        border-radius: 12px;
+    }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+            background-color: #f8fbff;
+        }
+
+    .category-icon {
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+
+<div id="heroBanner" class="carousel slide mb-5 rounded-4 overflow-hidden shadow-sm" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <div class="d-flex align-items-center justify-content-center bg-gradient bg-primary text-white" style="height:320px;">
+                <div class="text-center">
+                    <h1 class="fw-bold display-5 mb-3">Mua sắm thả ga</h1>
+                    <p class="lead mb-4">Hàng nghìn sản phẩm chất lượng cao đang chờ đón bạn</p>
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-warning btn-lg px-5 fw-bold shadow">Mua ngay</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="mb-5">
+    <div class="d-flex align-items-center mb-4">
+        <h5 class="fw-bold mb-0 text-uppercase small text-muted letter-spacing-1">
+            <i class="fas fa-th-large me-2 text-primary"></i>Danh mục sản phẩm
+        </h5>
+        <div class="flex-grow-1 ms-3 border-bottom opacity-25"></div>
+    </div>
+
+    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3">
+        @foreach (var cat in categories)
+        {
+            // Logic gán Icon dựa trên ID hoặc Tên danh mục
+            string iconClass = cat.CategoryID switch
+            {
+                1 => "fas fa-couch",          // Bàn ghế - nội thất
+                2 => "fas fa-laptop",         // Điện tử
+                3 => "fas fa-gamepad",        // Đồ chơi - phụ kiện
+                4 => "fas fa-home",           // Hàng gia dụng
+                5 => "fas fa-tshirt",         // May mặc
+                6 => "fas fa-baby-carriage",  // Mẹ và Em bé
+                7 => "fas fa-pump-soap",      // Mỹ phẩm
+                8 => "fas fa-car",            // Oto
+                9 => "fas fa-motorcycle",     // Xe máy
+                _ => "fas fa-box-open"        // Mặc định
+            };
+
+            <div class="col">
+                <a asp-controller="Product" asp-action="Index" asp-route-categoryId="@cat.CategoryID"
+                   class="card text-center text-decoration-none border-0 shadow-sm h-100 category-card p-3">
+                    <div class="category-icon mb-2">
+                        <i class="@iconClass text-primary fs-3"></i>
+                    </div>
+                    <p class="small mb-0 fw-bold text-dark text-truncate">@cat.CategoryName</p>
+                </a>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="mb-5">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+            <h5 class="fw-bold mb-1"><i class="fas fa-fire text-danger me-2"></i>Sản phẩm nổi bật</h5>
+            <p class="text-muted small mb-0">Những sản phẩm được quan tâm nhất hiện nay</p>
+        </div>
+        <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary btn-sm rounded-pill px-3">Xem tất cả</a>
+    </div>
+
+    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl-5 g-4">
+        @foreach (var p in featured)
+        {
+            <div class="col">
+                @await Html.PartialAsync("_ProductCard", p)
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Các script xử lý hiệu ứng nếu cần
+    </script>
+}

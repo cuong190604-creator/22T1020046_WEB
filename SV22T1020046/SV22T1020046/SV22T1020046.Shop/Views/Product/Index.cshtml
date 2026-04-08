@@ -1,0 +1,174 @@
+﻿@model IEnumerable<SV22T1020046.Models.Catalog.Product>
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+
+    // ✅ Lấy dữ liệu tìm kiếm từ ViewBag
+    var input = ViewBag.Input as SV22T1020046.Models.Catalog.ProductSearchInput ?? new();
+
+    var categories = ViewBag.Categories as IEnumerable<SV22T1020046.Models.Catalog.Category>
+                     ?? Enumerable.Empty<SV22T1020046.Models.Catalog.Category>();
+
+    int pageCount = (int)(ViewBag.PageCount ?? 1);
+    int rowCount = (int)(ViewBag.RowCount ?? 0);
+}
+
+<div class="row g-4">
+    <div class="col-md-3 col-lg-2">
+        <div class="card border-0 shadow-sm sticky-top" style="top:80px">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3">
+                    <i class="fas fa-filter me-1 text-primary"></i>Lọc sản phẩm
+                </h6>
+
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold text-muted">DANH MỤC</label>
+                    <div class="list-group list-group-flush">
+                        <a href="~/Product/Index?categoryId=0&searchValue=@input.SearchValue&minPrice=@input.MinPrice&maxPrice=@input.MaxPrice&sortBy=@input.SortBy"
+                           class="list-group-item list-group-item-action small py-2 border-0 @(input.CategoryID == 0 ? "active bg-primary text-white rounded" : "")">
+                            Tất cả sản phẩm
+                        </a>
+
+                        @foreach (var cat in categories)
+                        {
+                            <a href="~/Product/Index?categoryId=@cat.CategoryID&searchValue=@input.SearchValue&minPrice=@input.MinPrice&maxPrice=@input.MaxPrice&sortBy=@input.SortBy"
+                               class="list-group-item list-group-item-action small py-2 border-0 @(input.CategoryID == cat.CategoryID ? "active bg-primary text-white rounded" : "")">
+                                @cat.CategoryName
+                            </a>
+                        }
+                    </div>
+                </div>
+
+                <form method="get" action="~/Product/Index">
+                    <input type="hidden" name="categoryId" value="@input.CategoryID" />
+                    <input type="hidden" name="searchValue" value="@input.SearchValue" />
+                    <input type="hidden" name="sortBy" value="@input.SortBy" />
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-muted">KHOẢNG GIÁ (₫)</label>
+                        <input type="number" name="minPrice"
+                               class="form-control form-control-sm mb-2"
+                               placeholder="Từ"
+                               value="@(input.MinPrice > 0 ? input.MinPrice : "")" />
+
+                        <input type="number" name="maxPrice"
+                               class="form-control form-control-sm"
+                               placeholder="Đến"
+                               value="@(input.MaxPrice > 0 ? input.MaxPrice : "")" />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-sm w-100">
+                        Áp dụng giá
+                    </button>
+
+                    <a asp-action="Index" asp-route-clearSearch="true"
+                       class="btn btn-outline-secondary btn-sm w-100 mt-2">
+                        Xóa tất cả bộ lọc
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-9 col-lg-10">
+
+        <div class="row g-2 mb-3 align-items-center">
+            <div class="col-md-8">
+                <form method="get" action="~/Product/Index">
+                    <input type="hidden" name="categoryId" value="@input.CategoryID" />
+                    <input type="hidden" name="minPrice" value="@input.MinPrice" />
+                    <input type="hidden" name="maxPrice" value="@input.MaxPrice" />
+                    <input type="hidden" name="sortBy" value="@input.SortBy" />
+
+                    <div class="input-group">
+                        <input type="text" name="searchValue" class="form-control"
+                               placeholder="Tìm theo tên sản phẩm..." value="@input.SearchValue" />
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <select class="form-select form-select-sm w-auto d-inline-block" id="sortSelect">
+                    <option value="" selected="@(string.IsNullOrEmpty(input.SortBy))">Mặc định</option>
+                    <option value="price_asc" selected="@(input.SortBy == "price_asc")">Giá tăng dần</option>
+                    <option value="price_desc" selected="@(input.SortBy == "price_desc")">Giá giảm dần</option>
+                    <option value="newest" selected="@(input.SortBy == "newest")">Mới nhất</option>
+                </select>
+            </div>
+        </div>
+
+        <p class="text-muted small mb-3">
+            Tìm thấy <strong>@rowCount</strong> sản phẩm
+            @if (!string.IsNullOrEmpty(input.SearchValue))
+            {
+                <span>cho "@input.SearchValue"</span>
+            }
+        </p>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5 bg-white rounded shadow-sm">
+                <i class="fas fa-box-open fs-1 text-muted mb-3"></i>
+                <p class="text-muted">Không tìm thấy sản phẩm nào phù hợp.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-xl-4 g-3">
+                @foreach (var p in Model)
+                {
+                    <div class="col">
+                        @await Html.PartialAsync("_ProductCard", p)
+                    </div>
+                }
+            </div>
+
+            @if (pageCount > 1)
+            {
+                <nav class="mt-5">
+                    <ul class="pagination pagination-sm justify-content-center">
+                        @{
+                            int delta = 2; // Số lượng trang hiển thị quanh trang hiện tại
+                            int startPage = Math.Max(1, input.Page - delta);
+                            int endPage = Math.Min(pageCount, input.Page + delta);
+                        }
+
+                        @if (input.Page > 1)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" href="?page=1&categoryId=@input.CategoryID&searchValue=@input.SearchValue&minPrice=@input.MinPrice&maxPrice=@input.MaxPrice&sortBy=@input.SortBy">«</a>
+                            </li>
+                        }
+
+                        @for (int i = startPage; i <= endPage; i++)
+                        {
+                            <li class="page-item @(i == input.Page ? "active" : "")">
+                                <a class="page-link" href="?page=@i&categoryId=@input.CategoryID&searchValue=@input.SearchValue&minPrice=@input.MinPrice&maxPrice=@input.MaxPrice&sortBy=@input.SortBy">@i</a>
+                            </li>
+                        }
+
+                        @if (input.Page < pageCount)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" href="?page=@pageCount&categoryId=@input.CategoryID&searchValue=@input.SearchValue&minPrice=@input.MinPrice&maxPrice=@input.MaxPrice&sortBy=@input.SortBy">»</a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            }
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Xử lý riêng cho Select Sắp xếp vì nó không nằm trong Form
+        document.getElementById('sortSelect').addEventListener('change', function () {
+            const url = new URL(window.location.href);
+            url.searchParams.set('sortBy', this.value);
+            url.searchParams.set('page', '1');
+            window.location.href = url.toString();
+        });
+    </script>
+}

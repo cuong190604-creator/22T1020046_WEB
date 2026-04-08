@@ -1,0 +1,65 @@
+﻿@model SV22T1020046.Models.Sales.Order
+@{
+    ViewData["Title"] = $"Đơn hàng #{Model.OrderID}";
+    var details = ViewBag.Details as IEnumerable<SV22T1020046.Models.Sales.OrderDetailViewInfo>
+                  ?? Enumerable.Empty<SV22T1020046.Models.Sales.OrderDetailViewInfo>();
+}
+
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+        <div class="order-timeline d-flex justify-content-between">
+            @{
+                var statuses = new[] {
+                        (1, "fas fa-clipboard-list", "Khởi tạo"),
+                        (2, "fas fa-check-circle", "Xác nhận"),
+                        (3, "fas fa-truck", "Giao hàng"),
+                        (4, "fas fa-box-open", "Hoàn thành")
+                        };
+            }
+            @foreach (var (statusVal, icon, label) in statuses)
+            {
+                bool active = (int)Model.Status >= statusVal;
+                bool current = (int)Model.Status == statusVal;
+                <div class="text-center flex-fill">
+                    <div class="@(active ? "text-primary" : "text-muted") @(current ? "fw-bold" : "")">
+                        <i class="@icon fs-4"></i>
+                        <div class="small mt-1">@label</div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<table class="table table-sm align-middle">
+    <thead>
+        <tr>
+            <th>Ảnh</th>
+            <th>Sản phẩm</th>
+            <th>SL</th>
+            <th>Đơn giá</th>
+            <th>Thành tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in details)
+        {
+            <tr>
+                <td>
+                    <img src="~/images/products/@(d.Photo ?? "no-image.png")"
+                         style="width:50px;height:50px;object-fit:cover;" />
+                </td>
+                <td>@d.ProductName</td>
+                <td class="text-center">@d.Quantity</td>
+                <td class="text-end">@d.SalePrice.ToString("N0") ₫</td>
+                <td class="text-end text-danger">@d.TotalPrice.ToString("N0") ₫</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="4" class="text-end fw-bold">Tổng cộng</td>
+            <td class="text-end fw-bold text-danger">@details.Sum(d => d.TotalPrice).ToString("N0") ₫</td>
+        </tr>
+    </tfoot>
+</table>

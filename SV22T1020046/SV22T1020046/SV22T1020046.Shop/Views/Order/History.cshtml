@@ -1,0 +1,98 @@
+﻿@model IEnumerable<SV22T1020046.Models.Sales.Order>
+@{
+    ViewData["Title"] = "Lịch sử đơn hàng";
+
+    // FIX LỖI AMBIGUOUS REFERENCE (image_9d10c5.png): Chỉ định rõ namespace đầy đủ
+    var input = ViewBag.Input as SV22T1020046.Shop.Models.OrderHistorySearchInput ?? new SV22T1020046.Shop.Models.OrderHistorySearchInput();
+
+    int pageCount = (int)(ViewBag.PageCount ?? 1);
+
+    // FIX LỖI ENUM TO INT (image_b60625.png): Đảm bảo Dictionary sử dụng đúng kiểu dữ liệu của order.Status
+    var statusLabels = new Dictionary<int, (string Label, string Class)>
+    {
+        { 0, ("Tất cả", "secondary") },
+        { 1, ("Chờ xác nhận", "warning") },
+        { 2, ("Đã xác nhận", "info") },
+        { 3, ("Đang giao", "primary") },
+        { 4, ("Hoàn thành", "success") },
+        { -1, ("Đã hủy", "danger") }
+    };
+}
+
+<h4 class="fw-bold mb-4"><i class="fas fa-history me-2 text-primary"></i>Lịch sử đơn hàng</h4>
+
+<div class="mb-3 d-flex flex-wrap gap-2">
+    @foreach (var item in statusLabels)
+    {
+        int key = item.Key;
+        var (label, cls) = item.Value;
+
+        <a asp-action="History" asp-route-status="@key"
+           class="btn btn-sm @(input.Status == key ? $"btn-{cls}" : $"btn-outline-{cls}")">
+            @label
+        </a>
+    }
+</div>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="text-center py-5">
+        <i class="fas fa-box-open fs-1 text-muted"></i>
+        <p class="text-muted mt-2">Chưa có đơn hàng nào</p>
+        <a asp-controller="Product" asp-action="Index" class="btn btn-primary">Mua sắm ngay</a>
+    </div>
+}
+else
+{
+    <div class="d-flex flex-column gap-3">
+        @foreach (var order in Model)
+        {
+            // FIX LỖI ÉP KIỂU ENUM SANG INT (nếu order.Status là Enum):
+            int currentStatus = (int)order.Status;
+
+            var (statusLabel, statusClass) = statusLabels.ContainsKey(currentStatus)
+            ? statusLabels[currentStatus]
+            : ("?", "secondary");
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold">Đơn #@order.OrderID</span>
+                    <span class="badge bg-@statusClass">@statusLabel</span>
+                </div>
+                <div class="card-body py-2">
+                    <div class="row small text-muted">
+                        <div class="col-sm-4">
+                            <i class="fas fa-clock me-1"></i>
+                            @order.OrderTime.ToString("dd/MM/yyyy HH:mm")
+                        </div>
+                        <div class="col-sm-4">
+                            <i class="fas fa-map-marker-alt me-1"></i>
+                            @order.DeliveryProvince
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-end gap-2">
+                    <a asp-action="Detail" asp-route-id="@order.OrderID"
+                       class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-eye me-1"></i>Chi tiết
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (pageCount > 1)
+    {
+        <nav class="mt-4 d-flex justify-content-center">
+            <ul class="pagination">
+                @for (int i = 1; i <= pageCount; i++)
+                {
+                    <li class="page-item @(i == input.Page ? "active" : "")">
+                        <a class="page-link" asp-action="History"
+                           asp-route-page="@i" asp-route-status="@input.Status">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+}

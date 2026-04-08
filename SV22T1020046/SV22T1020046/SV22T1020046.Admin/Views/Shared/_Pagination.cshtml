@@ -1,0 +1,88 @@
+@model dynamic
+
+@if (Model != null)
+{
+    <div class="card-footer d-flex flex-column flex-md-row justify-content-between align-items-center bg-white py-3">
+
+        <!-- THÔNG TIN -->
+        <div class="text-muted mb-3 mb-md-0">
+            @if (Model.RowCount > 0)
+            {
+                <span>
+                    Hiển thị từ
+                    <strong>@((Model.Page - 1) * Model.PageSize + 1)</strong>
+                    đến
+                    <strong>@(Math.Min(Model.Page * Model.PageSize, Model.RowCount))</strong>
+                    trong tổng số
+                    <strong>@Model.RowCount</strong> bản ghi
+                </span>
+            }
+            else
+            {
+                <span>Không tìm thấy dữ liệu nào phù hợp</span>
+            }
+        </div>
+
+        <!-- PHÂN TRANG -->
+        <nav>
+            <ul class="pagination pagination-sm mb-0 shadow-sm">
+
+                @if (Model.PageCount > 1)
+                {
+                    <!-- FIRST -->
+                    <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
+                        <a class="page-link" href="javascript:;"
+                           onclick="paginationSearch(event, document.getElementById('formSearch'), 1)">
+                            <i class="bi bi-chevron-bar-left"></i>
+                        </a>
+                    </li>
+
+                    <!-- PREVIOUS -->
+                    <li class="page-item @(!Model.HasPreviousPage ? "disabled" : "")">
+                        <a class="page-link" href="javascript:;"
+                           onclick="paginationSearch(event, document.getElementById('formSearch'), @(Model.Page - 1))">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+
+                    <!-- PAGE NUMBER -->
+                    @foreach (var p in Model.GetDisplayPages())
+                    {
+                        if (p.IsEllipsis)
+                        {
+                            <li class="page-item disabled">
+                                <span class="page-link">...</span>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="page-item @(p.IsCurrent ? "active" : "")">
+                                <a class="page-link" href="javascript:;"
+                                   onclick="paginationSearch(event, document.getElementById('formSearch'), @p.Page)">
+                                    @p.Page
+                                </a>
+                            </li>
+                        }
+                    }
+
+                    <!-- NEXT -->
+                    <li class="page-item @(!Model.HasNextPage ? "disabled" : "")">
+                        <a class="page-link" href="javascript:;"
+                           onclick="paginationSearch(event, document.getElementById('formSearch'), @(Model.Page + 1))">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+
+                    <!-- LAST -->
+                    <li class="page-item @(Model.Page == Model.PageCount ? "disabled" : "")">
+                        <a class="page-link" href="javascript:;"
+                           onclick="paginationSearch(event, document.getElementById('formSearch'), @Model.PageCount)">
+                            <i class="bi bi-chevron-bar-right"></i>
+                        </a>
+                    </li>
+                }
+
+            </ul>
+        </nav>
+    </div>
+}

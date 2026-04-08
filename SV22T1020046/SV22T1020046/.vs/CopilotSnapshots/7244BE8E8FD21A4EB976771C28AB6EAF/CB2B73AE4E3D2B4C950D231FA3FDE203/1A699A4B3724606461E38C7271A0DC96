@@ -1,0 +1,117 @@
+﻿@model IEnumerable<SV22T1020046.Models.Catalog.Product>
+@{
+    ViewData["Title"] = "Sản phẩm";
+    var input = ViewBag.Input as SV22T1020046.Shop.Models.ProductSearchVM ?? new();
+    var categories = ViewBag.Categories as IEnumerable<SV22T1020046.Models.Catalog.Category>
+                     ?? Enumerable.Empty<SV22T1020046.Models.Catalog.Category>();
+    int pageCount = (int)(ViewBag.PageCount ?? 1);
+}
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm sticky-top" style="top:90px">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3 small text-muted text-uppercase">Danh mục sản phẩm</h6>
+                <div class="list-group list-group-flush">
+                    <a href="~/Product/Index?categoryId=0&searchValue=@input.SearchValue&sortBy=@input.SortBy"
+                       class="list-group-item list-group-item-action border-0 px-0 py-2 @(input.CategoryID == 0 ? "fw-bold text-primary" : "")">
+                        Tất cả sản phẩm
+                    </a>
+                    @foreach (var cat in categories)
+                    {
+                        <a href="~/Product/Index?categoryId=@cat.CategoryID&searchValue=@input.SearchValue&sortBy=@input.SortBy"
+                           class="list-group-item list-group-item-action border-0 px-0 py-2 @(input.CategoryID == cat.CategoryID ? "fw-bold text-primary" : "")">
+                            @cat.CategoryName
+                        </a>
+                    }
+                </div>
+                <hr />
+                <a asp-action="Index" asp-route-clearSearch="true" class="btn btn-outline-secondary btn-sm w-100">Xóa tất cả lọc</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-9">
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            <form method="get" action="~/Product/Index" class="flex-grow-1">
+                <input type="hidden" name="categoryId" value="@input.CategoryID" />
+                <input type="hidden" name="sortBy" value="@input.SortBy" />
+                <div class="input-group">
+                    <input type="text" name="searchValue" class="form-control"
+                           placeholder="Bạn đang tìm gì..." value="@input.SearchValue" />
+                    <button class="btn btn-primary px-4" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </form>
+
+            <select class="form-select w-auto shadow-sm" id="sortSelect">
+                <option value="" selected="@(string.IsNullOrEmpty(input.SortBy))">Mặc định</option>
+                <option value="price_asc" selected="@(input.SortBy == "price_asc")">Giá tăng dần</option>
+                <option value="price_desc" selected="@(input.SortBy == "price_desc")">Giá giảm dần</option>
+                <option value="newest" selected="@(input.SortBy == "newest")">Mới nhất</option>
+            </select>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-search fa-3x text-light mb-3"></i>
+                <p class="text-muted">Không tìm thấy sản phẩm nào phù hợp yêu cầu của bạn.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+                @foreach (var p in Model)
+                {
+                    <div class="col">
+                        @await Html.PartialAsync("_ProductCard", p)
+                    </div>
+                }
+            </div>
+
+            @if (pageCount > 1)
+            {
+                <nav class="mt-5">
+                    <ul class="pagination pagination-sm justify-content-center">
+                        @{
+                            int delta = 2; // Hiển thị trang hiện tại và 2 trang lân cận
+                            int start = Math.Max(1, input.Page - delta);
+                            int end = Math.Min(pageCount, input.Page + delta);
+                        }
+
+                        @if (input.Page > 1)
+                        {
+                            <li class="page-item"><a class="page-link" href="?page=1&categoryId=@input.CategoryID&searchValue=@input.SearchValue&sortBy=@input.SortBy">«</a></li>
+                        }
+
+                        @for (int i = start; i <= end; i++)
+                        {
+                            <li class="page-item @(i == input.Page ? "active" : "")">
+                                <a class="page-link" href="?page=@i&categoryId=@input.CategoryID&searchValue=@input.SearchValue&sortBy=@input.SortBy">@i</a>
+                            </li>
+                        }
+
+                        @if (input.Page < pageCount)
+                        {
+                            <li class="page-item"><a class="page-link" href="?page=@pageCount&categoryId=@input.CategoryID&searchValue=@input.SearchValue&sortBy=@input.SortBy">»</a></li>
+                        }
+                    </ul>
+                </nav>
+            }
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Xử lý đổi tiêu chí sắp xếp
+        document.getElementById('sortSelect').onchange = function () {
+            let url = new URL(window.location.href);
+            url.searchParams.set('sortBy', this.value);
+            url.searchParams.set('page', '1');
+            window.location.href = url.href;
+        };
+    </script>
+}

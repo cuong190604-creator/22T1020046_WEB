@@ -1,0 +1,27 @@
+﻿@model SV22T1020046.Models.Catalog.Product
+
+<div class="card h-100 product-card shadow-sm border-0">
+    <a asp-controller="Product" asp-action="Detail" asp-route-id="@Model.ProductID" class="text-decoration-none">
+        <div class="product-img-wrap">
+            <img src="~/images/products/@(Model.Photo ?? "nophoto.png")"
+                 class="card-img-top product-img" alt="@Model.ProductName"
+                 onerror="this.src='/images/products/nophoto.png'" />
+        </div>
+    </a>
+    <div class="card-body p-2 d-flex flex-column">
+        <a asp-controller="Product" asp-action="Detail" asp-route-id="@Model.ProductID"
+           class="text-decoration-none text-dark">
+            <h6 class="product-name small mb-1 line-clamp-2">@Model.ProductName</h6>
+        </a>
+        <div class="mt-auto">
+            <div class="text-danger fw-bold">@Model.Price.ToString("N0") ₫</div>
+            <div class="text-muted small">@Model.Unit</div>
+        </div>
+    </div>
+    <div class="card-footer bg-transparent border-0 p-2 pt-0">
+        <button class="btn btn-primary btn-sm w-100 btn-add-cart"
+                data-product-id="@Model.ProductID">
+            <i class="fas fa-cart-plus me-1"></i>Thêm giỏ
+        </button>
+    </div>
+</div>

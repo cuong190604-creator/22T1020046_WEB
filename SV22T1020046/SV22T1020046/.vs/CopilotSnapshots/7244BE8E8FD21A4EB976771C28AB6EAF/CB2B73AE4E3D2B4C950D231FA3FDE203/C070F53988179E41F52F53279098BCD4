@@ -1,0 +1,151 @@
+﻿@model IEnumerable<SV22T1020046.Shop.Models.CartItem>
+@{
+    ViewData["Title"] = "Giỏ hàng của bạn";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3">
+        <h5 class="mb-0 fw-bold"><i class="fas fa-shopping-cart me-2 text-primary"></i>Giỏ hàng</h5>
+    </div>
+    <div class="card-body p-0">
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <div class="mb-3">
+                    <i class="fas fa-cart-plus fa-4x text-light"></i>
+                </div>
+                <h5>Giỏ hàng đang trống</h5>
+                <p class="text-muted">Hãy chọn thêm sản phẩm vào giỏ hàng nhé!</p>
+                <a href="~/Product" class="btn btn-primary px-4 rounded-pill mt-3">Tiếp tục mua sắm</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4 border-0" style="width: 45%">Sản phẩm</th>
+                            <th class="text-center border-0">Giá</th>
+                            <th class="text-center border-0" style="width: 15%">Số lượng</th>
+                            <th class="text-end border-0">Thành tiền</th>
+                            <th class="text-end pe-4 border-0"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr id="cart-item-@item.ProductID">
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center">
+                                        <img src="@(string.IsNullOrEmpty(item.Photo) ? "/images/products/no-image.png" : item.Photo)"
+                                             class="rounded shadow-sm me-3"
+                                             style="width: 60px; height: 60px; object-fit: cover;"
+                                             alt="@item.ProductName" />
+                                        <div>
+                                            <h6 class="mb-0 fw-bold text-dark">@item.ProductName</h6>
+                                            <small class="text-muted">Đơn vị: @item.Unit</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-center fw-semibold">@item.Price.ToString("N0")₫</td>
+                                <td class="text-center">
+                                    <div class="input-group input-group-sm mx-auto" style="max-width: 100px;">
+                                        <button class="btn btn-outline-secondary btn-update" type="button"
+                                                onclick="updateCart(@item.ProductID, -1)">
+                                            -
+                                        </button>
+                                        <input type="text" class="form-control text-center bg-white border-secondary-subtle fw-bold px-0"
+                                               value="@item.Quantity" readonly id="qty-@item.ProductID">
+                                        <button class="btn btn-outline-secondary btn-update" type="button"
+                                                onclick="updateCart(@item.ProductID, 1)">
+                                            +
+                                        </button>
+                                    </div>
+                                </td>
+                                <td class="text-end fw-bold text-primary">
+                                    <span id="subtotal-@item.ProductID">@item.SubTotal.ToString("N0")</span>₫
+                                </td>
+                                <td class="text-end pe-4">
+                                    <button onclick="removeItem(@item.ProductID)" class="btn btn-link text-danger p-0 border-0">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="p-4 bg-light border-top">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <a href="~/Product" class="btn btn-outline-secondary px-4 rounded-pill">
+                            <i class="fas fa-arrow-left me-2"></i>Tiếp tục mua hàng
+                        </a>
+                        <form action="~/Cart/ClearCart" method="post" class="d-inline ms-2" onsubmit="return confirm('Bạn có chắc muốn xóa sạch giỏ hàng?')">
+                            <button type="submit" class="btn btn-link text-muted small text-decoration-none">
+                                <i class="fas fa-eraser me-1"></i>Xóa toàn bộ
+                            </button>
+                        </form>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <div class="mb-3">
+                            <span class="text-muted me-3">Tổng tiền thanh toán:</span>
+                            <span class="fs-4 fw-bold text-danger"><span id="cartTotal">@Model.Sum(x => x.SubTotal).ToString("N0")</span>₫</span>
+                        </div>
+                        <a href="~/Order/Checkout" class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm">
+                            Thanh toán ngay <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function updateCart(productId, delta) {
+            let input = document.getElementById('qty-' + productId);
+            let newQty = parseInt(input.value) + delta;
+            if (newQty < 1) return;
+
+            $.ajax({
+                url: '/Cart/UpdateQuantity',
+                type: 'POST',
+                data: { productId: productId, quantity: newQty },
+                success: function (res) {
+                    if (res.success) {
+                        input.value = newQty;
+                        $('#subtotal-' + productId).text(res.data.subTotal.toLocaleString('vi-VN'));
+                        $('#cartTotal').text(res.data.total.toLocaleString('vi-VN'));
+                        $('#cartBadge').text(res.data.count);
+                    }
+                }
+            });
+        }
+
+        function removeItem(productId) {
+            if (!confirm('Bạn muốn xóa sản phẩm này khỏi giỏ hàng?')) return;
+
+            $.ajax({
+                url: '/Cart/RemoveItem',
+                type: 'POST',
+                data: { productId: productId },
+                success: function (res) {
+                    if (res.success) {
+                        $('#cart-item-' + productId).fadeOut(300, function () {
+                            $(this).remove();
+                            if ($('tbody tr').length === 0) {
+                                window.location.reload();
+                            }
+                        });
+                        $('#cartTotal').text(res.data.total.toLocaleString('vi-VN'));
+                        $('#cartBadge').text(res.data.count);
+                    }
+                }
+            });
+        }
+    </script>
+}

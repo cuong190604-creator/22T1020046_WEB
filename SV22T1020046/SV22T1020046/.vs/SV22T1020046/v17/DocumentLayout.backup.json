@@ -1,0 +1,190 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{21900FF2-5FB0-4FE8-9006-4017917DC608}|SV22T1020046.Admin\\SV22T1020046.Admin.csproj|c:\\users\\dmx\\downloads\\sv22t1020046\\sv22t1020046\\sv22t1020046.admin\\views\\account\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21900FF2-5FB0-4FE8-9006-4017917DC608}|SV22T1020046.Admin\\SV22T1020046.Admin.csproj|solutionrelative:sv22t1020046.admin\\views\\account\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21900FF2-5FB0-4FE8-9006-4017917DC608}|SV22T1020046.Admin\\SV22T1020046.Admin.csproj|c:\\users\\dmx\\downloads\\sv22t1020046\\sv22t1020046\\sv22t1020046.admin\\views\\employee\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21900FF2-5FB0-4FE8-9006-4017917DC608}|SV22T1020046.Admin\\SV22T1020046.Admin.csproj|solutionrelative:sv22t1020046.admin\\views\\employee\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5DAE5D93-6F37-43E5-B540-EB4A83746300}|SV22T1020046.DataLayers\\SV22T1020046.DataLayers.csproj|c:\\users\\dmx\\downloads\\sv22t1020046\\sv22t1020046\\sv22t1020046.datalayers\\sqlserver\\employeerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5DAE5D93-6F37-43E5-B540-EB4A83746300}|SV22T1020046.DataLayers\\SV22T1020046.DataLayers.csproj|solutionrelative:sv22t1020046.datalayers\\sqlserver\\employeerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21900FF2-5FB0-4FE8-9006-4017917DC608}|SV22T1020046.Admin\\SV22T1020046.Admin.csproj|c:\\users\\dmx\\downloads\\sv22t1020046\\sv22t1020046\\sv22t1020046.admin\\controllers\\employeecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{21900FF2-5FB0-4FE8-9006-4017917DC608}|SV22T1020046.Admin\\SV22T1020046.Admin.csproj|solutionrelative:sv22t1020046.admin\\controllers\\employeecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21900FF2-5FB0-4FE8-9006-4017917DC608}|SV22T1020046.Admin\\SV22T1020046.Admin.csproj|c:\\users\\dmx\\downloads\\sv22t1020046\\sv22t1020046\\sv22t1020046.admin\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{21900FF2-5FB0-4FE8-9006-4017917DC608}|SV22T1020046.Admin\\SV22T1020046.Admin.csproj|solutionrelative:sv22t1020046.admin\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5DAE5D93-6F37-43E5-B540-EB4A83746300}|SV22T1020046.DataLayers\\SV22T1020046.DataLayers.csproj|c:\\users\\dmx\\downloads\\sv22t1020046\\sv22t1020046\\sv22t1020046.datalayers\\sqlserver\\customeraccountrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5DAE5D93-6F37-43E5-B540-EB4A83746300}|SV22T1020046.DataLayers\\SV22T1020046.DataLayers.csproj|solutionrelative:sv22t1020046.datalayers\\sqlserver\\customeraccountrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18EEB5C7-D80B-466C-86AC-016B3377F2BC}|SV22T1020046.BusinessLayers\\SV22T1020046.BusinessLayers.csproj|c:\\users\\dmx\\downloads\\sv22t1020046\\sv22t1020046\\sv22t1020046.businesslayers\\useraccountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18EEB5C7-D80B-466C-86AC-016B3377F2BC}|SV22T1020046.BusinessLayers\\SV22T1020046.BusinessLayers.csproj|solutionrelative:sv22t1020046.businesslayers\\useraccountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5DAE5D93-6F37-43E5-B540-EB4A83746300}|SV22T1020046.DataLayers\\SV22T1020046.DataLayers.csproj|c:\\users\\dmx\\downloads\\sv22t1020046\\sv22t1020046\\sv22t1020046.datalayers\\sqlserver\\employeeaccountrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5DAE5D93-6F37-43E5-B540-EB4A83746300}|SV22T1020046.DataLayers\\SV22T1020046.DataLayers.csproj|solutionrelative:sv22t1020046.datalayers\\sqlserver\\employeeaccountrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5DAE5D93-6F37-43E5-B540-EB4A83746300}|SV22T1020046.DataLayers\\SV22T1020046.DataLayers.csproj|c:\\users\\dmx\\downloads\\sv22t1020046\\sv22t1020046\\sv22t1020046.datalayers\\interfaces\\iuseraccountrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5DAE5D93-6F37-43E5-B540-EB4A83746300}|SV22T1020046.DataLayers\\SV22T1020046.DataLayers.csproj|solutionrelative:sv22t1020046.datalayers\\interfaces\\iuseraccountrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21900FF2-5FB0-4FE8-9006-4017917DC608}|SV22T1020046.Admin\\SV22T1020046.Admin.csproj|c:\\users\\dmx\\downloads\\sv22t1020046\\sv22t1020046\\sv22t1020046.admin\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{21900FF2-5FB0-4FE8-9006-4017917DC608}|SV22T1020046.Admin\\SV22T1020046.Admin.csproj|solutionrelative:sv22t1020046.admin\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ChangePassword.cshtml",
+              "DocumentMoniker": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.Admin\\Views\\Account\\ChangePassword.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020046.Admin\\Views\\Account\\ChangePassword.cshtml",
+              "ToolTip": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.Admin\\Views\\Account\\ChangePassword.cshtml",
+              "RelativeToolTip": "SV22T1020046.Admin\\Views\\Account\\ChangePassword.cshtml",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAqwCoAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-08T16:41:50.363Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ChangePassword.cshtml",
+              "DocumentMoniker": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.Admin\\Views\\Employee\\ChangePassword.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020046.Admin\\Views\\Employee\\ChangePassword.cshtml",
+              "ToolTip": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.Admin\\Views\\Employee\\ChangePassword.cshtml",
+              "RelativeToolTip": "SV22T1020046.Admin\\Views\\Employee\\ChangePassword.cshtml",
+              "ViewState": "AgIAABcAAAAAAAAAAAAqwDQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-08T16:30:23.582Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CustomerAccountRepository.cs",
+              "DocumentMoniker": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.DataLayers\\SQLServer\\CustomerAccountRepository.cs",
+              "RelativeDocumentMoniker": "SV22T1020046.DataLayers\\SQLServer\\CustomerAccountRepository.cs",
+              "ToolTip": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.DataLayers\\SQLServer\\CustomerAccountRepository.cs",
+              "RelativeToolTip": "SV22T1020046.DataLayers\\SQLServer\\CustomerAccountRepository.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAmwFUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T16:28:25.467Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "EmployeeAccountRepository.cs",
+              "DocumentMoniker": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.DataLayers\\SQLServer\\EmployeeAccountRepository.cs",
+              "RelativeDocumentMoniker": "SV22T1020046.DataLayers\\SQLServer\\EmployeeAccountRepository.cs",
+              "ToolTip": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.DataLayers\\SQLServer\\EmployeeAccountRepository.cs",
+              "RelativeToolTip": "SV22T1020046.DataLayers\\SQLServer\\EmployeeAccountRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T16:26:40.4Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "EmployeeRepository.cs",
+              "DocumentMoniker": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.DataLayers\\SQLServer\\EmployeeRepository.cs",
+              "RelativeDocumentMoniker": "SV22T1020046.DataLayers\\SQLServer\\EmployeeRepository.cs",
+              "ToolTip": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.DataLayers\\SQLServer\\EmployeeRepository.cs",
+              "RelativeToolTip": "SV22T1020046.DataLayers\\SQLServer\\EmployeeRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T16:26:37.657Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "EmployeeController.cs",
+              "DocumentMoniker": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.Admin\\Controllers\\EmployeeController.cs",
+              "RelativeDocumentMoniker": "SV22T1020046.Admin\\Controllers\\EmployeeController.cs",
+              "ToolTip": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.Admin\\Controllers\\EmployeeController.cs",
+              "RelativeToolTip": "SV22T1020046.Admin\\Controllers\\EmployeeController.cs",
+              "ViewState": "AgIAAJ0AAAAAAAAAAAAqwLoAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T16:24:39.108Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "IUserAccountRepository.cs",
+              "DocumentMoniker": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.DataLayers\\Interfaces\\IUserAccountRepository.cs",
+              "RelativeDocumentMoniker": "SV22T1020046.DataLayers\\Interfaces\\IUserAccountRepository.cs",
+              "ToolTip": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.DataLayers\\Interfaces\\IUserAccountRepository.cs",
+              "RelativeToolTip": "SV22T1020046.DataLayers\\Interfaces\\IUserAccountRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T16:23:45.316Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "UserAccountService.cs",
+              "DocumentMoniker": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.BusinessLayers\\UserAccountService.cs",
+              "RelativeDocumentMoniker": "SV22T1020046.BusinessLayers\\UserAccountService.cs",
+              "ToolTip": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.BusinessLayers\\UserAccountService.cs",
+              "RelativeToolTip": "SV22T1020046.BusinessLayers\\UserAccountService.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAswC8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T16:22:59.628Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.Admin\\appsettings.json",
+              "RelativeDocumentMoniker": "SV22T1020046.Admin\\appsettings.json",
+              "ToolTip": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.Admin\\appsettings.json",
+              "RelativeToolTip": "SV22T1020046.Admin\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAACLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-08T16:20:28.459Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.Admin\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "SV22T1020046.Admin\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\DMX\\Downloads\\SV22T1020046\\SV22T1020046\\SV22T1020046.Admin\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "SV22T1020046.Admin\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAGcAAAAAAAAAAAAqwHUAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T16:18:56.882Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

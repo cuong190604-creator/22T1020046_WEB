@@ -1,0 +1,33 @@
+E:\Lap trinh web\SV22T1020046\SV22T1020046.Models\bin\Debug\net8.0\SV22T1020046.Models.deps.json
+E:\Lap trinh web\SV22T1020046\SV22T1020046.Models\bin\Debug\net8.0\SV22T1020046.Models.dll
+E:\Lap trinh web\SV22T1020046\SV22T1020046.Models\bin\Debug\net8.0\SV22T1020046.Models.pdb
+E:\Lap trinh web\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.GeneratedMSBuildEditorConfig.editorconfig
+E:\Lap trinh web\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.AssemblyInfoInputs.cache
+E:\Lap trinh web\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.AssemblyInfo.cs
+E:\Lap trinh web\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.csproj.CoreCompileInputs.cache
+E:\Lap trinh web\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.dll
+E:\Lap trinh web\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\refint\SV22T1020046.Models.dll
+E:\Lap trinh web\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.pdb
+E:\Lap trinh web\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\ref\SV22T1020046.Models.dll
+D:\CNPM\temp\SV22T1020046\SV22T1020046\SV22T1020046.Models\bin\Debug\net8.0\SV22T1020046.Models.deps.json
+D:\CNPM\temp\SV22T1020046\SV22T1020046\SV22T1020046.Models\bin\Debug\net8.0\SV22T1020046.Models.dll
+D:\CNPM\temp\SV22T1020046\SV22T1020046\SV22T1020046.Models\bin\Debug\net8.0\SV22T1020046.Models.pdb
+D:\CNPM\temp\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.GeneratedMSBuildEditorConfig.editorconfig
+D:\CNPM\temp\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.AssemblyInfoInputs.cache
+D:\CNPM\temp\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.AssemblyInfo.cs
+D:\CNPM\temp\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.csproj.CoreCompileInputs.cache
+D:\CNPM\temp\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.dll
+D:\CNPM\temp\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\refint\SV22T1020046.Models.dll
+D:\CNPM\temp\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.pdb
+D:\CNPM\temp\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\ref\SV22T1020046.Models.dll
+C:\Users\DMX\Downloads\SV22T1020046\SV22T1020046\SV22T1020046.Models\bin\Debug\net8.0\SV22T1020046.Models.deps.json
+C:\Users\DMX\Downloads\SV22T1020046\SV22T1020046\SV22T1020046.Models\bin\Debug\net8.0\SV22T1020046.Models.dll
+C:\Users\DMX\Downloads\SV22T1020046\SV22T1020046\SV22T1020046.Models\bin\Debug\net8.0\SV22T1020046.Models.pdb
+C:\Users\DMX\Downloads\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\DMX\Downloads\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.AssemblyInfoInputs.cache
+C:\Users\DMX\Downloads\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.AssemblyInfo.cs
+C:\Users\DMX\Downloads\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.csproj.CoreCompileInputs.cache
+C:\Users\DMX\Downloads\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.dll
+C:\Users\DMX\Downloads\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\refint\SV22T1020046.Models.dll
+C:\Users\DMX\Downloads\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\SV22T1020046.Models.pdb
+C:\Users\DMX\Downloads\SV22T1020046\SV22T1020046\SV22T1020046.Models\obj\Debug\net8.0\ref\SV22T1020046.Models.dll
